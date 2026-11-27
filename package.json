@@ -1,0 +1,12 @@
+{
+  "name": "eclipse-swarm",
+  "version": "1.0.0",
+  "description": "星蚀虫潮 Eclipse Swarm - 深空科幻幸存者肉鸽，原生 JS + Canvas 2D，零依赖",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tools/headless.mjs",
+    "shot": "node tools/screenshot.mjs"
+  }
+}

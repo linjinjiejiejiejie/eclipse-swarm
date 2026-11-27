@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>星蚀虫潮 · Eclipse Swarm</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #04050c; overflow: hidden;
+    -webkit-user-select: none; user-select: none;
+    touch-action: none;
+  }
+  #game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #report { display: none; }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 8px; text-align: center;
+    color: #56708f; font: 12px/1.4 "Microsoft YaHei", sans-serif;
+    pointer-events: none;
+  }
+  #boot-error {
+    position: fixed; inset: 0; display: none; padding: 40px;
+    color: #ff6b7a; background: #06080f; font: 14px/1.7 Consolas, monospace;
+    white-space: pre-wrap; overflow: auto; z-index: 9;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hint">WASD / 方向键移动 · SPACE 冲刺 · 自动锁定攻击 · 1/2/3 选择升级 · ESC 暂停</div>
+<pre id="report"></pre>
+<div id="boot-error"></div>
+<script type="module">
+  window.addEventListener('error', function (e) {
+    var box = document.getElementById('boot-error');
+    box.style.display = 'block';
+    box.textContent += '[ERROR] ' + (e.message || e.error) + '\n' + (e.filename || '') + ':' + (e.lineno || '') + '\n\n';
+  });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
